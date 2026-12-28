@@ -1,118 +1,91 @@
-<img src="assets/banner-dark.svg" alt="Peter Swanson" width="100%">
+<picture>
+  <img src="assets/card-header.webp" width="100%" alt="Peter Swanson, @Topazoo">
+</picture>
 
-Hey, I’m Peter, a staff software engineer at [Astrada](https://astrada.co) in San Francisco.
+I’m a staff software engineer at [Astrada](https://astrada.co) in San Francisco. I build the card integrations behind expense apps.
 
-<a href="https://www.linkedin.com/in/peter-swanson-37ba2116a/"><img src="assets/links/linkedin.svg" alt="LinkedIn" width="112" height="36"></a>
-<a href="https://pypi.org/user/topazoo/"><img src="assets/links/packages.svg" alt="Python packages" width="171" height="36"></a>
-<a href="https://github.com/Topazoo?tab=repositories"><img src="assets/links/code.svg" alt="Browse my code" width="166" height="36"></a>
+I was a staff engineer at **Imprint** and **Marqeta**. Before that, I was a backend developer at **Synapse**.
 
-## <picture><source media="(max-width: 600px)" srcset="assets/sections/work-mobile.svg"><img src="assets/sections/work.svg" alt="What I work on" width="100%"></picture>
+<details>
+<summary>My work in payments</summary>
 
-### <img src="assets/icons/card.svg" width="26" height="26" align="absmiddle" alt=""> Card enrollment and transaction data
-
-Most of my work is on card enrollment and transaction data. At Astrada, I build the integrations that let an expense or accounting app use someone’s existing card and receive data about their purchases. I also work on bank linking through Plaid.
+At Astrada, I help expense apps show purchases from a card you already use. I work on the enrollment SDK and 3DS verification, then on the transaction and settlement feeds from Visa, Mastercard and Amex. I also build the sandbox developers use to try the API.
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/work-map-mobile.svg">
-  <img src="assets/work-map.svg" alt="Areas I work on at Astrada: card enrollment with an SDK and 3DS verification; transaction data and settlement feeds from card networks; bank linking through Plaid. These support expense and accounting apps." width="100%">
+  <img src="assets/work-map.svg" alt="Expense and accounting apps receive transaction and settlement data for enrolled cards. A separate connection through Plaid supplies bank data." width="100%">
 </picture>
 
-That work reaches from the enrollment UI down to network settlement feeds. The card integrations cover Visa, Mastercard, and Amex. I also build the self-service sandbox developers use to try the API.
+At **Imprint**, I worked on credit card issuance and ledgers. At **Marqeta**, I worked on the card processing engine and led network certifications. That work included PIN encryption upgrades and fallback routing for transactions.
 
-### <img src="assets/icons/history.svg" width="26" height="26" align="absmiddle" alt=""> Before Astrada
-
-Previously, I was a Staff Software Engineer at Imprint and Marqeta.
-
-## <picture><source media="(max-width: 600px)" srcset="assets/sections/projects-mobile.svg"><img src="assets/sections/projects.svg" alt="Personal projects" width="100%"></picture>
-
-### <img src="assets/icons/tiles.svg" width="26" height="26" align="absmiddle" alt=""> Tiles — daily logic puzzles
-
-I also work on **[Tiles](https://cowbrickgames.com/tiles)** with Cowbrick Games. It’s a daily puzzle app with different rules on a shared drag-and-drop board. In Chicken Coop, you fill the board by solving equations; in Ghosts, you uncover ghosts by eliminating repeated numbers.
-
-<a href="https://cowbrickgames.com/tiles"><img src="https://cowbrickgames.com/assets/tiles/phone-chicken.webp" alt="Tiles: Chicken Coop, a numeric logic puzzle with chickens and eggs on a grid" width="240"></a>
-
-[See the games](https://cowbrickgames.com/tiles)
-
-### <img src="assets/icons/inference.svg" width="26" height="26" align="absmiddle" alt=""> Local inference on a 12 GB GPU
-
-I’m working on running models that are much larger than GPU memory, using [llama.cpp](https://github.com/ggml-org/llama.cpp) and [Strata](https://github.com/Niko1221/Strata).
-
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/inference-performance-mobile.svg">
-  <img src="assets/inference-performance.svg" alt="My local inference machine: RTX 4070 SUPER with 12 GB VRAM, 64 GB RAM, Intel i9-14900K, and NVMe storage; running llama.cpp and Strata." width="100%">
-</picture>
-
-#### The setup
-
-I use Claude Code as the client for my local coding worker. The larger-model experiments below use a fixed question set, so I can compare answer quality alongside generation speed.
-
-#### Engine and cache work
-
-The work goes into the inference engines as well as the harness around them. I’ve built a Rust cache-eviction library with a C interface for Strata’s RAM expert store, plus tools that compare intermediate model outputs layer by layer. I use saved runs to check whether a faster configuration also changes the answers.
-
-#### Measured performance
-
-Strata configurations on the same 30-question set · November 20, 2026
-
-| Model / configuration | Generation | Correct |
-| --- | ---: | ---: |
-| Flash-Next 125B · IQ3_XXS | 53.2 tok/s | 22/30 |
-| Flash-Next 125B · IQ3_XXS + MTP | 69.5 tok/s | 23/30 |
-| Flash-Next 125B · IQ2_XS + MTP | 88.0 tok/s | 20/30 |
-| DeepSeek-V4.1 · 2-bit, 5 of 6 experts | 15.9 tok/s | 26/30 |
-
-<sub>30 questions: six each on code tracing, logic, math, counting, and step-by-step procedures. Scored on final answers.</sub>
-
-MTP uses a draft model to propose multiple tokens per step. The MTP configurations above use a 32K context window. Scores are from my local hard-question set, with one completed attempt per question; they aren’t a general model ranking. Speeds are pooled generation rates, excluding prompt processing and tool execution.
-
-<details>
-<summary>Groot coding setup and cache experiments</summary>
-
-#### Groot coding worker
-
-My Groot-19B-A3B coding setup uses IQ4_XS weights and a custom llama.cpp build. An October 29 snapshot with 128K context, Q8 key/value cache and n-gram speculative decoding generated **103 tokens/s** across 181 requests. That log contains mixed chat and test traffic, so it is separate from the Strata comparison above.
-
-#### Keeping experts in RAM
-
-The newer cache work targets models that need to fetch experts from SSD. A recency-and-frequency eviction policy reduced simulated SSD miss bytes by **16–18% on a second, unseen trace** compared with LRU at a 37 GB cache budget. The Rust implementation matches the replay; that reduction is a trace-replay result, not a measured end-to-end speedup.
+[Full experience on LinkedIn](https://www.linkedin.com/in/peter-swanson-37ba2116a/)
 
 </details>
 
-### <img src="assets/icons/finance.svg" width="26" height="26" align="absmiddle" alt=""> A personal finance app
+## <picture><img src="assets/topaz.webp" width="22" align="absmiddle" alt=""></picture> deckd for Stream Deck
 
-A Flutter app built on Astrada for reviewing card and bank activity. It includes card-to-bank reconciliation and an assistant that answers questions using the account data. The app has a sample-data preview; the source is private.
+<a href="https://topazoo.github.io/deckd/"><img src="assets/deckd-desk.webp" width="100%" alt="Open the deckd demo. An illustrated Stream Deck shows a cache hit in 2 ms and a miss via Origin in 84 ms, beside an exploded view of a key. The readings are examples."></a>
 
-<a href="assets/finance-preview.png"><img src="assets/finance-preview.png" alt="Personal finance app preview showing an accounting overview and linked card, bank, and reconciliation ledgers using sample data" width="260"></a>
+I built [deckd](https://github.com/Topazoo/deckd) so Codex and Claude Code can draw diagrams across the keys on my desk.
 
+**[Try the demo](https://topazoo.github.io/deckd/)** · Tap **Origin** to follow a cache miss, then **Back** for the next reading.
 
-### <img src="assets/icons/companion.svg" width="26" height="26" align="absmiddle" alt=""> A desktop companion for coding
+[Install on macOS](https://github.com/Topazoo/deckd#install) · [Build your own key](https://github.com/Topazoo/deckd/blob/main/sdk/README.md)
 
-**[ClaudeNavi](https://github.com/Topazoo/homebrew-claudenavi)** is inspired by MegaMan Battle Network. It reacts to your coding agent: a failed build can start a battle, and it remembers previous sessions. You can talk to it while you work.
+## Personal projects
 
-<a href="https://github.com/Topazoo/homebrew-claudenavi"><img src="https://raw.githubusercontent.com/Topazoo/homebrew-claudenavi/main/images/widget-popout.png" alt="ClaudeNavi in its compact desktop view, reacting to a successful test run" width="240"></a>
+<p align="center">
+  <a href="https://cowbrickgames.com/tiles#puzzles-title"><img src="https://cowbrickgames.com/assets/tiles/phone-chicken.webp" width="29%" align="middle" alt="See Chicken Coop and the other daily puzzles in Tiles"></a>
+  <a href="assets/finance-preview.png"><img src="assets/finance-preview.png" width="22%" align="middle" alt="Enlarge the finance app’s card and bank ledgers with sample data"></a>
+  <a href="https://github.com/Topazoo/homebrew-claudenavi#meet-your-navi"><img src="https://raw.githubusercontent.com/Topazoo/homebrew-claudenavi/main/images/widget-popout.png" width="40%" align="middle" alt="See ClaudeNavi react to a passing test run"></a>
+</p>
 
-The public repo has downloads and an explanation of how it works. Application source is private.
+**[Tiles](https://cowbrickgames.com/tiles#puzzles-title)** · I work on these daily puzzles with Cowbrick Games. Solve equations to fill a chicken coop, or hunt for ghosts by crossing out repeated numbers.
 
-[Install](https://github.com/Topazoo/homebrew-claudenavi#install) · [Releases](https://github.com/Topazoo/homebrew-claudenavi/releases) · [How it works](https://github.com/Topazoo/homebrew-claudenavi#how-it-works)
+**[Personal finance app](assets/finance-preview.png)** · I built this Flutter app on Astrada to reconcile my card and bank activity. The preview uses sample data. The source is private.
 
-## <picture><source media="(max-width: 600px)" srcset="assets/sections/tools-mobile.svg"><img src="assets/sections/tools.svg" alt="Tools and libraries" width="100%"></picture>
+**[ClaudeNavi](https://github.com/Topazoo/homebrew-claudenavi#meet-your-navi)** · A failed build can start a battle on my desktop. The [installer](https://github.com/Topazoo/homebrew-claudenavi#install) and [design notes](https://github.com/Topazoo/homebrew-claudenavi#how-it-works) are public. The app source is private.
 
-### <img src="assets/icons/flask.svg" width="26" height="26" align="absmiddle" alt=""> A starting point for a Flask app
+## Local inference on a 12 GB GPU
 
-**[Flongo Framework](https://github.com/Topazoo/Flongo-Framework)** puts request validation and MongoDB integration behind a common set of Flask routes. It also handles cookie-based JWT authentication. The README has a sample application you can work through.
+I ran Flash-Next 125B on the same 30 questions with two different quantizations and multi-token prediction enabled. At **69.5 tokens/s** it got **23 right**. At **88.0 tokens/s** it got **20 right**.
 
-It’s [published on PyPI](https://pypi.org/project/flongo-framework/). For a frontend too, [Flongo-Stack](https://github.com/Topazoo/Flongo-Stack) pairs the backend with a Flutter client.
+<details>
+<summary>Hardware, all four runs and how I scored them</summary>
 
-[Sample app](https://github.com/Topazoo/Flongo-Framework#sample-app) · [Package](https://pypi.org/project/flongo-framework/)
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/inference-performance-mobile.svg">
+  <img src="assets/inference-performance.svg" alt="RTX 4070 SUPER with 12 GB VRAM, 64 GB system RAM, Intel i9-14900K and NVMe storage. All generation rates follow in the table." width="100%">
+</picture>
 
-### <img src="assets/icons/events.svg" width="26" height="26" align="absmiddle" alt=""> Windows event collection
+[Strata](https://github.com/Niko1221/Strata) on my machine · November 20, 2026
 
-**[Windows Event Coverage](https://github.com/Topazoo/windows-event-coverage)** collects event metadata for offline analysis. When a channel can’t be read, it records the gap and keeps its checkpoint for a retry. An empty result shouldn’t look like proof that nothing happened.
+| Configuration | Tokens/s | Correct |
+| --- | ---: | ---: |
+| Flash-Next 125B · IQ3_XXS | 53.2 | 22/30 |
+| Flash-Next 125B · IQ3_XXS + MTP | 69.5 | 23/30 |
+| Flash-Next 125B · IQ2_XS + MTP | 88.0 | 20/30 |
+| DeepSeek-V4.1 · 2-bit, 5 of 6 experts | 15.9 | 26/30 |
 
-The collector is PowerShell; the offline tools are Python. There are synthetic examples to try without supplying your own logs.
+I scored one final answer per question. My set has six questions each on code tracing, logic, math, counting and step-by-step procedures. These are pooled generation rates, excluding prompt processing and tool execution. The MTP runs used a draft model and a 32K context window.
 
-[Try the examples](https://github.com/Topazoo/windows-event-coverage#analyze-synthetic-examples-offline) · [Collector documentation](https://github.com/Topazoo/windows-event-coverage/blob/main/docs/COLLECTOR.md)
+</details>
 
-I also maintain [BiosBench Evidence](https://github.com/Topazoo/biosbench-evidence), which checks saved firmware reports and compares bytes against expected changes. It works offline and includes Rust examples for simulated save failures.
+<details>
+<summary>My coding setup and the Rust cache experiment</summary>
+
+I use Claude Code with a local Groot-19B-A3B worker on a custom [llama.cpp](https://github.com/ggml-org/llama.cpp) build. On October 29 it generated **103 tokens/s** across 181 mixed chat and test requests with IQ4_XS weights, 128K context, a Q8 key/value cache and n-gram speculative decoding. That workload was separate from the 30 questions above.
+
+I wrote a Rust cache-eviction library with a C interface for Strata’s expert store. With a 37 GB cache, combining recency and frequency reduced simulated SSD miss bytes by **16–18%** against LRU on a second, unseen trace. The replay measured bytes, so the effect on generation speed is still an open question.
+
+</details>
+
+## Tools and libraries
+
+- **[Flongo Framework](https://github.com/Topazoo/Flongo-Framework#sample-app)** · Try the Flask sample app with request validation and MongoDB, or [pair it with Flutter](https://github.com/Topazoo/Flongo-Stack).
+- **[Windows Event Coverage](https://github.com/Topazoo/windows-event-coverage#analyze-synthetic-examples-offline)** · Use synthetic logs to see how the collector records unreadable channels and saves its place for a retry.
+- **[BiosBench Evidence](https://github.com/Topazoo/biosbench-evidence#quick-start)** · Compare saved firmware reports with the byte changes you expected.
+
+[LinkedIn](https://www.linkedin.com/in/peter-swanson-37ba2116a/) · [Python packages](https://pypi.org/user/topazoo/) · [All repositories](https://github.com/Topazoo?tab=repositories)
 
 <img src="assets/footer.svg" alt="" width="100%">
