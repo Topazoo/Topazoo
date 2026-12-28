@@ -4,9 +4,9 @@
   <img src="assets/card-header.webp" width="100%" alt="Peter Swanson, @Topazoo">
 </picture>
 
-I’m Peter, a staff software engineer at [Astrada](https://astrada.co) in San Francisco. I own the full stack and spend most of my time on [card enrollment](https://docs.astrada.co/docs/quick-start-card-enrollment), [bank account linking](https://docs.astrada.co/docs/quick-start-bank-linking), transaction matching, and expense automation.
+I’m Peter, a staff engineer at [Astrada](https://astrada.co) in San Francisco. I own the full stack, focusing on [card enrollment](https://docs.astrada.co/docs/quick-start-card-enrollment), [bank linking](https://docs.astrada.co/docs/quick-start-bank-linking), transaction matching and expense automation.
 
-I got my start in payments at **Synapse** in 2019. Here’s one dinner as seen from three jobs I’ve had since.
+I started in payments at **Synapse** in 2019. Here’s what one dinner looked like at my next three jobs.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/payments-mobile-light.webp">
@@ -16,47 +16,46 @@ I got my start in payments at **Synapse** in 2019. Here’s one dinner as seen f
   <img src="assets/payments.webp" width="100%" alt="Illustrative dinner. At Marqeta (2021–2024), I advanced from Software Engineer II to Senior Software Engineer to Staff Engineer. A $50 authorization clears for $60 after a tip. Imprint, Staff Engineer (2024–2025). A $20 payment leaves $40. At a sample daily rate of 0.075%, one day of interest is $0.03. Astrada, Staff Engineer (2025–present). An expense app codes the $60 dinner to 6100 · Meals.">
 </picture>
 
-The restaurant runs your card for &#36;50. You add a &#36;10 tip. When the final &#36;60 charge comes through, the processor [matches it to the original &#36;50 authorization](https://www.marqeta.com/docs/developer-guides/gateway-jit-funding-scenarios).
+Pay by debit and the restaurant may have a choice of networks. At **Marqeta**, I led the [Regulation II](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20221003a.htm) code changes, working with Product, Production Support, management and engineers at each network. On [PULSE](https://www.pulsenetwork.com/public/pulse-payments-network/), we had to [match the final charge, tip included, to the original authorization](https://www.marqeta.com/docs/developer-guides/gateway-jit-funding-scenarios).
 
-If you pay by debit, the restaurant may have a choice of networks to process the purchase. At **Marqeta**, I led the [Regulation II](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20221003a.htm) changes that let us handle both the initial authorization and the final charge on the [PULSE debit network](https://www.pulsenetwork.com/public/pulse-payments-network/).
+Now put dinner and a financed sofa on the same credit card. **Where does your &#36;20 payment go?**
 
-Say you put dinner on a credit card. If it’s the only charge, a &#36;20 payment leaves &#36;40. Now add a sofa on a financing plan. **How much of that &#36;20 goes toward the sofa?**
-
-At **Imprint**, I designed the [Crate & Barrel](https://media-assets.imprint.co/partners/cbh/legal/rewards-terms-en#page=2) deferred-interest ledger so each qualifying purchase could carry its own terms, including the APR. I also designed a payment preview and presented it to the whole company. Cardholders could see how the payment was split across owed interest and principal balances.
+At **Imprint**, I designed [Crate & Barrel’s](https://media-assets.imprint.co/partners/cbh/legal/rewards-terms-en#page=2) deferred-interest ledger and a preview showing cardholders how much goes toward interest and principal. In a company-wide demo, I walked through how [crediting a payment to January](notes/backdated-payments.md) could change April’s split.
 
 I led a live database migration of Imprint’s credit card ledger with no downtime to keep balances accurate as transactions came in.
 
 <details>
-<summary><strong>A balance check for payments in flight</strong></summary>
+<summary><strong>Counting the &#36;20 exactly once</strong></summary>
 
-Say the &#36;20 payment arrives just as you copy the dinner balance to the new ledger. Does the copy already include the payment?
+Did the copied balance already include the payment?
 
 | Copied balance | Still to apply | Final balance |
 | ---: | ---: | ---: |
 | &#36;60 | &#36;20 | **&#36;40** |
 | &#36;40 | &#36;0 | **&#36;40** |
 
-Either way, the payment counts once and the cardholder owes **&#36;40**.
-
-Imprint’s engineering team wrote about the [original ledger](https://tech.imprint.co/how-imprint-build-card-issuing-platform/) and the [later architecture](https://tech.imprint.co/how-imprint-works/).
-
-For concurrent writes, we chose MySQL’s `SELECT … FOR UPDATE`. You can [run a sample ledger with two writers](notes/ledger-locks.md) to see which reads have to wait.
+Imprint wrote about the [original ledger](https://tech.imprint.co/how-imprint-build-card-issuing-platform/) and the [later architecture](https://tech.imprint.co/how-imprint-works/). For concurrent writes, we chose [MySQL’s `SELECT … FOR UPDATE`](notes/ledger-locks.md).
 
 </details>
 
 ## <picture><img src="assets/topaz.webp" width="22" align="absmiddle" alt=""></picture> Astrada SDKs and sandbox
 
-Dinner can show up twice, once from the card network and once from your linked bank account. Your expense report needs **one line for &#36;60**.
+Your card network and bank both report dinner. Your expense report needs **one line for &#36;60**.
 
-I led development of Astrada’s [TypeScript](https://github.com/FidelLimited/astrada-typescript), [Python](https://github.com/FidelLimited/astrada-python), [Java](https://github.com/FidelLimited/astrada-java) and [PHP](https://github.com/FidelLimited/astrada-php) SDKs. With [any of the four](https://docs.astrada.co/docs/backend-sdks), you can follow [the purchase](https://docs.astrada.co/docs/transaction) from `PENDING` to `SETTLED`, link a bank account and check whether Astrada [matched the bank posting](https://docs.astrada.co/docs/use-cases) to the card charge.
+After talking with our go-to-market team, I designed the [sandbox](https://docs.astrada.co/docs/sandbox-environment) and led development of [four SDKs](https://docs.astrada.co/docs/backend-sdks) to make that first integration easy. You can [enroll a test card](https://docs.astrada.co/docs/sandbox-card-enrollment) and run dinner through your app without spending a dollar.
 
-I designed the [sandbox](https://docs.astrada.co/docs/sandbox-environment) for transaction simulations and expanded it to match the production API. You can [enroll a test card](https://docs.astrada.co/docs/sandbox-card-enrollment) and run the dinner through your app before anyone spends a dollar.
+<details>
+<summary>Follow dinner through the API</summary>
 
-Behind those APIs, I work with infrastructure engineers to audit, deploy and maintain our Visa, Mastercard and Amex transaction feeds and our Plaid integration.
+In [TypeScript](https://github.com/FidelLimited/astrada-typescript), [Python](https://github.com/FidelLimited/astrada-python), [Java](https://github.com/FidelLimited/astrada-java) or [PHP](https://github.com/FidelLimited/astrada-php), follow [the purchase](https://docs.astrada.co/docs/transaction) from `PENDING` to `SETTLED`, link a bank account and [check for a matching bank posting](https://docs.astrada.co/docs/use-cases).
+
+I expanded the sandbox from transaction simulations to match the production API. I also work with infrastructure engineers to audit, deploy and maintain our Visa, Mastercard and Amex feeds and our Plaid integration.
+
+</details>
 
 ## <picture><img src="assets/topaz.webp" width="22" align="absmiddle" alt=""></picture> Engineering notes
 
-These experiments use sample data. Open any one to see the code and the trade-offs.
+Open a diagram for runnable code and sample data.
 
 <p>
 <a href="notes/ledger-locks.md">
@@ -70,7 +69,7 @@ These experiments use sample data. Open any one to see the code and the trade-of
 </a>
 </p>
 
-You can make one writer wait. What happens to three months of interest when a January payment turns up in April?
+What if January’s payment arrives in April?
 
 <p>
 <a href="notes/backdated-payments.md">
@@ -84,7 +83,7 @@ You can make one writer wait. What happens to three months of interest when a Ja
 </a>
 </p>
 
-You can ignore a duplicate payment event. When you retry a webhook registration, you need the original signing secret.
+The webhook exists, but you lost the reply. Can you recover the signing secret?
 
 <p>
 <a href="notes/safe-retries.md">
@@ -110,14 +109,14 @@ You can ignore a duplicate payment event. When you retry a webhook registration,
 </a>
 </p>
 
-**[Try the demo](https://topazoo.github.io/deckd/)** · A cache hit takes **2 ms**. Tap **Origin** to follow the **84 ms** miss.
+I built [deckd](https://github.com/Topazoo/deckd) to explore diagrams from Codex and Claude Code one key at a time.
 
-I built [deckd](https://github.com/Topazoo/deckd) so Codex and Claude Code could draw diagrams I can explore one key at a time. On calls, I use the same deck to control my mic.
+**[Try the demo](https://topazoo.github.io/deckd/)** · Tap **Origin** to trace a cache miss.
 
 <details>
 <summary>When you and the host both press Mute</summary>
 
-If the host gets there first, a simple toggle could turn your mic back on. The key remembers that you pressed **Mute**. If the call already reports that you’re muted, deckd leaves the mic alone. [See the test for that timing](https://github.com/Topazoo/deckd/blob/main/internal/actions/callpress_test.go#L123-L134).
+A toggle could turn your mic back on. If the host mutes you first, deckd [leaves the mic alone](https://github.com/Topazoo/deckd/blob/main/internal/actions/callpress_test.go#L123-L134).
 
 </details>
 
@@ -137,21 +136,19 @@ If the host gets there first, a simple toggle could turn your mic back on. The k
 </a>
 </p>
 
-**[See the widget](assets/navi-agents.jpg)** · Codex needs permission to push. Claude Code is running tests in another project.
-
-I built [ClaudeNavi](https://github.com/Topazoo/homebrew-claudenavi) to track up to five coding sessions in one desktop widget. You can see which one needs your attention without switching terminals.
+[ClaudeNavi](https://github.com/Topazoo/homebrew-claudenavi) shows me [which of five coding sessions needs attention](assets/navi-agents.jpg) without switching terminals.
 
 <details>
 <summary>How your Navi reacts to test failures</summary>
 
-When a test fails, a local daemon sends a line in the character’s voice to the Tauri widget. A more specific reply replaces it if it passes the dialogue checks. A string of errors can start a battle. Get the tests passing and you can earn one of **25 Battle Chips**.
+Failing tests can start a battle. Get them passing to earn one of **25 Battle Chips**.
 
 <p align="center">
   <a href="assets/navi-agents.jpg"><img src="assets/navi-sessions.jpg" width="326" align="middle" alt="Enlarge Pulse’s widget with five sample coding sessions. The API project is waiting for permission to push."></a>
   <a href="assets/navi-phantom.webp"><img src="assets/navi-phantom.webp" width="346" align="middle" alt="Enlarge the scene where Vex lands a three-hit combo against Phantom"></a>
 </p>
 
-Switch from Vex to Pulse and your progress comes with you. ClaudeNavi saves your conversation in SQLite so you can pick up where you left off.
+Switch from Vex to Pulse and your progress comes with you. Conversations stay in SQLite.
 
 <p align="center">
   <a href="assets/navi-pulse.webp"><img src="assets/navi-pulse.webp" width="23%" align="middle" alt="Pulse, in blue armor"></a>
@@ -160,7 +157,7 @@ Switch from Vex to Pulse and your progress comes with you. ClaudeNavi saves your
   <a href="assets/navi-glitch.webp"><img src="assets/navi-glitch.webp" width="23%" align="middle" alt="Glitch, with a pixelated purple cape"></a>
 </p>
 
-The app is available through Homebrew. I keep the app’s source private.
+The app’s source is private.
 
 </details>
 
@@ -180,16 +177,14 @@ The app is available through Homebrew. I keep the app’s source private.
 </a>
 </p>
 
-My long-haired Chihuahua, **Fred**, inspired me to turn the cats in *Mewgenics* into a pack of Chihuahuas.
-
-**[Meet the pack](https://www.nexusmods.com/mewgenics/mods/630?tab=images)** · The puppies have folded ears, smaller paws and their own yips. Even the kibble bag got a new face.
+My long-haired Chihuahua, **Fred**, inspired me to turn the cats in *Mewgenics* into [a pack of Chihuahuas](https://www.nexusmods.com/mewgenics/mods/630?tab=images).
 
 <details>
 <summary>How do you keep 95 tail mutations intact?</summary>
 
-For a mutated tail, the mod adds a tuft of fur at the base on a separate layer. That lets the original tail move as before. I compared the layers before and after conversion for **95 tail mutations** to check that each one stayed in place.
+I put the extra fur on a separate layer so the original tails could still move. I checked all 95 mutations before and after conversion.
 
-The installer rebuilds the mod from your Steam copy. In a test under Wine, all **7,686 replacement files** matched the reference build byte for byte.
+The installer rebuilds the mod from your Steam copy. Under Wine, all **7,686 replacement files** matched the reference build byte for byte.
 
 </details>
 
@@ -197,15 +192,15 @@ The installer rebuilds the mod from your Steam copy. In a test under Wine, all *
 
 ## Other projects
 
-- **[Cowbrick Games](https://cowbrickgames.com/)** · I designed the backend for the daily puzzles in [Tiles](https://cowbrickgames.com/tiles#puzzles-title), including the social features and in-app purchases.
-- **[Personal finance app](assets/finance-preview.png)** · I built a Flutter app on Astrada to reconcile my own card and bank activity. The screenshot uses sample data.
+- **[Cowbrick Games](https://cowbrickgames.com/)** · I designed the backend for [Tiles’ daily puzzles](https://cowbrickgames.com/tiles#puzzles-title), social features and in-app purchases.
+- **[Personal finance app](assets/finance-preview.png)** · My Flutter app reconciles card and bank activity through Astrada. The screenshot uses sample data.
 
 <details>
 <summary><strong>Tools and libraries</strong></summary>
 
-- **[Flongo Framework](https://github.com/Topazoo/Flongo-Framework#sample-app)** · Try the Flask sample app with request validation and MongoDB, or [pair it with Flutter](https://github.com/Topazoo/Flongo-Stack).
-- **[Windows Event Coverage](https://github.com/Topazoo/windows-event-coverage#analyze-synthetic-examples-offline)** · Use synthetic logs to see how the collector records unreadable channels and saves its place for a retry.
-- **[BiosBench Evidence](https://github.com/Topazoo/biosbench-evidence#quick-start)** · Compare saved firmware reports with the byte changes you expected.
+- [Flongo Framework](https://github.com/Topazoo/Flongo-Framework#sample-app) · A Flask and MongoDB API with a [Flutter client](https://github.com/Topazoo/Flongo-Stack).
+- [Windows Event Coverage](https://github.com/Topazoo/windows-event-coverage#analyze-synthetic-examples-offline) · Track unreadable channels and retry missed events.
+- [BiosBench Evidence](https://github.com/Topazoo/biosbench-evidence#quick-start) · Check firmware reports against expected byte changes.
 
 </details>
 
