@@ -4,7 +4,7 @@
   <img src="assets/card-header.webp" width="100%" alt="Peter Swanson, @Topazoo">
 </picture>
 
-I’m Peter, a staff software engineer at [Astrada](https://astrada.co) in San Francisco. I own [card enrollment](https://docs.astrada.co/docs/quick-start-card-enrollment), the part of an expense app where you connect a card you already carry.
+I’m Peter, a staff software engineer at [Astrada](https://astrada.co) in San Francisco. I own the full stack and spend most of my time on [card enrollment](https://docs.astrada.co/docs/quick-start-card-enrollment), [bank account linking](https://docs.astrada.co/docs/quick-start-bank-linking), transaction matching, and expense automation.
 
 I got my start in payments at **Synapse** in 2019. Here’s one dinner as seen from three jobs I’ve had since.
 
