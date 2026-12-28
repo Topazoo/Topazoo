@@ -1,30 +1,45 @@
 <picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/card-header-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-header.webp">
   <img src="assets/card-header.webp" width="100%" alt="Peter Swanson, @Topazoo">
 </picture>
 
-I’m a staff software engineer at [Astrada](https://astrada.co) in San Francisco. I build the card integrations behind expense apps.
+I’m a staff software engineer at [Astrada](https://astrada.co) in San Francisco. I build the SDK and transaction feeds that connect the cards in your wallet to your expense app.
 
-I was a staff engineer at **Imprint** and **Marqeta**. Before that, I was a backend developer at **Synapse**.
-
-<details>
-<summary>My work in payments</summary>
-
-At Astrada, I help expense apps show purchases from a card you already use. I work on the enrollment SDK and 3DS verification, then on the transaction and settlement feeds from Visa, Mastercard and Amex. I also build the sandbox developers use to try the API.
+I was a backend developer at **Synapse** from 2019 to 2021, then worked on card processing at **Marqeta** and the credit card ledger at **Imprint**.
 
 <picture>
-  <source media="(max-width: 600px)" srcset="assets/work-map-mobile.svg">
-  <img src="assets/work-map.svg" alt="Expense and accounting apps receive transaction and settlement data for enrolled cards. A separate connection through Plaid supplies bank data." width="100%">
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/payments-mobile-light.webp">
+  <source media="(max-width: 600px)" srcset="assets/payments-mobile.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/payments-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/payments.webp">
+  <img src="assets/payments.webp" width="100%" alt="At Marqeta (2021–2024), I advanced from Software Engineer II to Senior Software Engineer to Staff Engineer. A $50 authorization clears for $60 after a tip. Imprint, Staff Engineer (2024–2025). A $20 payment leaves $40. At a sample daily rate of 0.075%, one day of interest is $0.03. Astrada, Staff Engineer (2025–present). An expense app codes the $60 dinner to 6100 · Meals.">
 </picture>
 
-At **Imprint**, I worked on credit card issuance and ledgers. At **Marqeta**, I worked on the card processing engine and led network certifications. That work included PIN encryption upgrades and fallback routing for transactions.
+<details>
+<summary><strong>My work in payments</strong> · From a $50 authorization to a $60 expense</summary>
 
-[Full experience on LinkedIn](https://www.linkedin.com/in/peter-swanson-37ba2116a/)
+**Marqeta** · Software Engineer II (2021) → Senior Software Engineer (2022) → **Staff Engineer** (2024)
+
+A &#36;10 tip means the processor has to match the [&#36;60 final charge to the original &#36;50 authorization](https://www.marqeta.com/docs/developer-guides/gateway-jit-funding-scenarios). I worked on the processing engine and led network certifications, including PIN encryption upgrades and fallback routing.
+
+**Imprint** · I worked on card issuance and the [credit card ledger](https://tech.imprint.co/how-imprint-build-card-issuing-platform/), including deferred-interest programs. The notebook shows one day of interest on a &#36;40 balance at a sample daily rate of 0.075%. With a financed purchase on the same statement, the ledger also tracks which balance each payment reduces.
+
+**Astrada** · The expense app sees [one transaction](https://docs.astrada.co/docs/transaction) settle for &#36;60 and assigns it to **6100 · Meals**, a sample expense account. I work on card enrollment, 3DS verification and transaction feeds from Visa, Mastercard and Amex. I also build [sandbox tools](https://docs.astrada.co/docs/sandbox-card-enrollment) for developers and work on bank linking through Plaid.
 
 </details>
 
 ## <picture><img src="assets/topaz.webp" width="22" align="absmiddle" alt=""></picture> deckd for Stream Deck
 
-<a href="https://topazoo.github.io/deckd/"><img src="assets/deckd-desk.webp" width="100%" alt="Open the deckd demo. An illustrated Stream Deck shows a cache hit in 2 ms and a miss via Origin in 84 ms, beside an exploded view of a key. The readings are examples."></a>
+<p>
+<a href="https://topazoo.github.io/deckd/">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/deckd-desk-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/deckd-desk.webp">
+  <img src="assets/deckd-desk.webp" width="100%" alt="Open the deckd demo. A Stream Deck shows a cache hit in 2 ms and a miss via Origin in 84 ms beside an exploded key. The readings are examples.">
+</picture>
+</a>
+</p>
 
 I built [deckd](https://github.com/Topazoo/deckd) so Codex and Claude Code can draw diagrams across the keys on my desk.
 
@@ -32,53 +47,41 @@ I built [deckd](https://github.com/Topazoo/deckd) so Codex and Claude Code can d
 
 [Install on macOS](https://github.com/Topazoo/deckd#install) · [Build your own key](https://github.com/Topazoo/deckd/blob/main/sdk/README.md)
 
-## Personal projects
+## <picture><img src="assets/topaz.webp" width="22" align="absmiddle" alt=""></picture> ClaudeNavi
 
 <p align="center">
-  <a href="https://cowbrickgames.com/tiles#puzzles-title"><img src="https://cowbrickgames.com/assets/tiles/phone-chicken.webp" width="29%" align="middle" alt="See Chicken Coop and the other daily puzzles in Tiles"></a>
-  <a href="assets/finance-preview.png"><img src="assets/finance-preview.png" width="22%" align="middle" alt="Enlarge the finance app’s card and bank ledgers with sample data"></a>
-  <a href="https://github.com/Topazoo/homebrew-claudenavi#meet-your-navi"><img src="https://raw.githubusercontent.com/Topazoo/homebrew-claudenavi/main/images/widget-popout.png" width="40%" align="middle" alt="See ClaudeNavi react to a passing test run"></a>
+  <a href="assets/navi-pulse.webp"><img src="assets/navi-pulse.webp" width="23%" align="middle" alt="Pulse, in blue armor"></a>
+  <a href="assets/navi-vex.webp"><img src="assets/navi-vex.webp" width="23%" align="middle" alt="Vex, in a red cape"></a>
+  <a href="assets/navi-volt.webp"><img src="assets/navi-volt.webp" width="23%" align="middle" alt="Volt, in gold and white armor"></a>
+  <a href="assets/navi-glitch.webp"><img src="assets/navi-glitch.webp" width="23%" align="middle" alt="Glitch, with a pixelated purple cape"></a>
 </p>
 
-**[Tiles](https://cowbrickgames.com/tiles#puzzles-title)** · I work on these daily puzzles with Cowbrick Games. Solve equations to fill a chicken coop, or hunt for ghosts by crossing out repeated numbers.
+I built [ClaudeNavi](https://github.com/Topazoo/homebrew-claudenavi), a desktop companion that tracks up to **five Claude Code and Codex CLI sessions**. I can see which project needs permission and what tool ran last without flipping between terminals.
 
-**[Personal finance app](assets/finance-preview.png)** · I built this Flutter app on Astrada to reconcile my card and bank activity. The preview uses sample data. The source is private.
+Each Navi has a voice of its own. Chat with Vex about a test run, switch to Pulse and your memories and level carry over. A streak of errors can start a battle. Get the tests green again and you can earn one of **25 Battle Chips**.
 
-**[ClaudeNavi](https://github.com/Topazoo/homebrew-claudenavi#meet-your-navi)** · A failed build can start a battle on my desktop. The [installer](https://github.com/Topazoo/homebrew-claudenavi#install) and [design notes](https://github.com/Topazoo/homebrew-claudenavi#how-it-works) are public. The app source is private.
-
-## Local inference on a 12 GB GPU
-
-I ran Flash-Next 125B on the same 30 questions with two different quantizations and multi-token prediction enabled. At **69.5 tokens/s** it got **23 right**. At **88.0 tokens/s** it got **20 right**.
+**[Install](https://github.com/Topazoo/homebrew-claudenavi#install)** · [Meet all eight Navis](https://github.com/Topazoo/homebrew-claudenavi#meet-your-navi) · [How it works](https://github.com/Topazoo/homebrew-claudenavi#how-it-works)
 
 <details>
-<summary>Hardware, all four runs and how I scored them</summary>
+<summary>See the Agents tab and a battle in action</summary>
 
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/inference-performance-mobile.svg">
-  <img src="assets/inference-performance.svg" alt="RTX 4070 SUPER with 12 GB VRAM, 64 GB system RAM, Intel i9-14900K and NVMe storage. All generation rates follow in the table." width="100%">
-</picture>
+In this demo, [Pulse](assets/navi-agents.jpg) shows Codex waiting for permission to push while Claude runs tests in another project. In the battle view, Vex lands a three-hit combo against Phantom.
 
-[Strata](https://github.com/Niko1221/Strata) on my machine · November 20, 2026
+<p align="center">
+  <a href="assets/navi-agents.jpg"><img src="assets/navi-sessions.jpg" width="326" align="middle" alt="Enlarge Pulse’s widget with five sample coding sessions. The API project is waiting for permission to push."></a>
+  <a href="assets/navi-phantom.webp"><img src="assets/navi-phantom.webp" width="346" align="middle" alt="Enlarge the scene where Vex lands a three-hit combo against Phantom"></a>
+</p>
 
-| Configuration | Tokens/s | Correct |
-| --- | ---: | ---: |
-| Flash-Next 125B · IQ3_XXS | 53.2 | 22/30 |
-| Flash-Next 125B · IQ3_XXS + MTP | 69.5 | 23/30 |
-| Flash-Next 125B · IQ2_XS + MTP | 88.0 | 20/30 |
-| DeepSeek-V4.1 · 2-bit, 5 of 6 experts | 15.9 | 26/30 |
+**How the dialogue stays responsive** · A local daemon sends a line in the character’s voice straight to the Tauri widget. A language model writes a more specific reply in the background. If it passes the dialogue checks, it replaces the first line. SQLite keeps the memories between sessions.
 
-I scored one final answer per question. My set has six questions each on code tracing, logic, math, counting and step-by-step procedures. These are pooled generation rates, excluding prompt processing and tool execution. The MTP runs used a draft model and a 32K context window.
+The Homebrew formula and release binaries are public. The application source is private.
 
 </details>
 
-<details>
-<summary>My coding setup and the Rust cache experiment</summary>
+## Other projects
 
-I use Claude Code with a local Groot-19B-A3B worker on a custom [llama.cpp](https://github.com/ggml-org/llama.cpp) build. On October 29 it generated **103 tokens/s** across 181 mixed chat and test requests with IQ4_XS weights, 128K context, a Q8 key/value cache and n-gram speculative decoding. That workload was separate from the 30 questions above.
-
-I wrote a Rust cache-eviction library with a C interface for Strata’s expert store. With a 37 GB cache, combining recency and frequency reduced simulated SSD miss bytes by **16–18%** against LRU on a second, unseen trace. The replay measured bytes, so the effect on generation speed is still an open question.
-
-</details>
+- **[Cowbrick Games](https://cowbrickgames.com/)** · I designed the backend for daily games, social features and in-app purchases. [Explore the puzzles in Tiles](https://cowbrickgames.com/tiles#puzzles-title).
+- **[Personal finance app](assets/finance-preview.png)** · My Flutter app uses Astrada to reconcile card and bank activity. The preview uses sample data.
 
 ## Tools and libraries
 
